@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>棱镜拾光 - 在碎片化信息里，拾光成长</title>
+    <meta name="description" content="棱镜拾光APP，一款以宠物养成为载体的信息浏览与成长追踪应用。在碎片化信息里拾光成长，让每一次浏览都有意义。">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 4L6 14v12c0 13.3 7.7 25.6 18 28 10.3-2.4 18-14.7 18-28V14L24 4z" fill="rgba(74,144,226,0.2)" stroke="rgba(74,144,226,0.8)" stroke-width="2"/>
+                        <path d="M24 12L14 18v8c0 8.8 4.5 16.7 10 18 5.5-1.3 10-9.2 10-18v-8L24 12z" fill="rgba(255,140,66,0.3)" stroke="rgba(255,140,66,0.7)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="logo-text">棱镜拾光</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#features" class="nav-link">功能介绍</a></li>
+                <li><a href="#pet" class="nav-link">宠物系统</a></li>
+                <li><a href="#museum" class="nav-link">博物馆</a></li>
+                <li><a href="#profile" class="nav-link">我的</a></li>
+                <li><a href="#about" class="nav-link">关于我们</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== 1. 首页 Hero Section ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✨ 新一代信息成长平台</div>
+            <h1 class="hero-title">
+                在碎片化信息里<br>
+                <span class="hero-highlight">拾光成长</span>
+            </h1>
+            <p class="hero-subtitle">
+                棱镜拾光以宠物养成为载体，将信息浏览转化为成长动力。<br>
+                每一次阅读，都在为你的专属伙伴注入生命力。
+            </p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary">了解更多</a>
+                <a href="#pet" class="btn btn-outline">查看演示 ▸</a>
+            </div>
+
+            <!-- 三大核心机制卡片 -->
+            <div class="hero-cards">
+                <div class="hero-card" data-delay="0">
+                    <div class="hero-card-icon">🦋</div>
+                    <h3>破茧值</h3>
+                    <p>浏览优质内容累积破茧值，见证宠物从茧到蝶的蜕变之旅</p>
+                    <div class="hero-card-bar">
+                        <div class="hero-card-fill" style="width: 0%" data-target="78"></div>
+                    </div>
+                    <span class="hero-card-num">0<span> / 100</span></span>
+                </div>
+                <div class="hero-card" data-delay="200">
+                    <div class="hero-card-icon">⚡</div>
+                    <h3>能量值</h3>
+                    <p>每日互动获取能量，喂养你的专属伙伴，解锁更多互动玩法</p>
+                    <div class="hero-card-bar">
+                        <div class="hero-card-fill" style="width: 0%" data-target="92"></div>
+                    </div>
+                    <span class="hero-card-num">0<span> / 100</span></span>
+                </div>
+                <div class="hero-card" data-delay="400">
+                    <div class="hero-card-icon">🍽️</div>
+                    <h3>个性化食谱</h3>
+                    <p>基于兴趣标签推荐专属内容食谱，精准投喂你的知识胃口</p>
+                    <div class="recipe-tags">
+                        <span>科技</span><span>人文</span><span>艺术</span><span>自然</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>向下探索</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. 宠物养成系统 ==================== -->
+    <section class="pet-system" id="pet">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">🐾 核心玩法</span>
+                <h2>你的专属成长伙伴</h2>
+                <p>信息浏览 → 宠物成长 → 情感绑定，构建独特的学习激励闭环</p>
+            </div>
+
+            <div class="pet-layout">
+                <!-- 宠物展示区 -->
+                <div class="pet-display">
+                    <div class="pet-stage">
+                        <!-- CSS 绘制的小蝴蝶宠物 -->
+                        <div class="butterfly" id="butterfly">
+                            <div class="butterfly-body">
+                                <div class="butterfly-head">
+                                    <div class="eye left"></div>
+                                    <div class="eye right"></div>
+                                    <div class="mouth"></div>
+                                </div>
+                                <div class="butterfly-torso"></div>
+                            </div>
+                            <div class="wing wing-left-top">
+                                <div class="wing-pattern"></div>
+                            </div>
+                            <div class="wing wing-right-top">
+                                <div class="wing-pattern"></div>
+                            </div>
+                            <div class="wing wing-left-bottom">
+                                <div class="wing-pattern"></div>
+                            </div>
+                            <div class="wing wing-right-bottom">
+                                <div class="wing-pattern"></div>
+                            </div>
+                            <div class="sparkles">
+                                <span class="sparkle s1">✨</span>
+                                <span class="sparkle s2">💫</span>
+                                <span class="sparkle s3">⭐</span>
+                            </div>
+                        </div>
+                        <div class="pet-name">小拾</div>
+                        <div class="pet-level">Lv.12 · 成长中</div>
+                    </div>
+
+                    <!-- 喂食按钮 -->
+                    <button class="btn-feed" id="btnFeed">
+                        <span class="feed-icon">🍎</span>
+                        <span>喂食能量</span>
+                    </button>
+                    <div class="feed-effect" id="feedEffect">+5 ⚡</div>
+                </div>
+
+                <!-- 养成数据面板 -->
+                <div class="pet-stats">
+                    <h3>养成数据</h3>
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span class="stat-icon">🦋</span>
+                            <span class="stat-label">破茧值</span>
+                            <span class="stat-value" id="cocoonVal">65%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill cocoon-fill" id="cocoonBar"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-label">活力值</span>
+                            <span class="stat-value" id="energyVal">80%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-fill energy-fill" id="energyBar"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span class="stat-icon">🔥</span>
+                            <span class="stat-label">连续破茧</span>
+                            <span class="stat-value">23 天</span>
+                        </div>
+                        <div class="stat-days">
+                            <span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot active"></span><span class="day-dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 解锁机制卡片 -->
+                <div class="pet-unlocks">
+                    <h3>解锁机制</h3>
+                    <div class="unlock-list">
+                        <div class="unlock-card unlocked">
+                            <div class="unlock-icon">🌱</div>
+                            <div class="unlock-info">
+                                <strong>萌芽皮肤</strong>
+                                <p>累计破茧值达 30</p>
+                            </div>
+                            <span class="unlock-badge">已解锁</span>
+                        </div>
+                        <div class="unlock-card unlocked">
+                            <div class="unlock-icon">🌸</div>
+                            <div class="unlock-info">
+                                <strong>花开动作</strong>
+                                <p>连续破茧 7 天</p>
+                            </div>
+                            <span class="unlock-badge">已解锁</span>
+                        </div>
+                        <div class="unlock-card locked">
+                            <div class="unlock-icon">🦋</div>
+                            <div class="unlock-info">
+                                <strong>化蝶特效</strong>
+                                <p>破茧值达 100</p>
+                            </div>
+                            <span class="unlock-badge">未解锁</span>
+                        </div>
+                        <div class="unlock-card locked">
+                            <div class="unlock-icon">🌈</div>
+                            <div class="unlock-info">
+                                <strong>彩虹之翼</strong>
+                                <p>收藏 50 条优质内容</p>
+                            </div>
+                            <span class="unlock-badge">未解锁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 博物馆/场景馆 ==================== -->
+    <section class="museum" id="museum">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">🏛️ 内容探索</span>
+                <h2>多元信息的探索空间</h2>
+                <p>从热门视频到深度内容，构建属于你的知识博物馆</p>
+            </div>
+
+            <!-- 主题博物馆轮播 -->
+            <div class="museum-carousel-container">
+                <h3 class="subsection-title">主题博物馆</h3>
+                <div class="carousel" id="carousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide">
+                            <div class="slide-card" style="--slide-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                                <div class="slide-badge">🔥 热门推荐</div>
+                                <h4>科技前沿：AI 如何改变生活</h4>
+                                <p>深入探讨人工智能在医疗、教育、交通等领域的最新应用与未来展望</p>
+                                <div class="slide-meta"><span>📺 12.8万次观看</span><span>⭐ 9.4分</span></div>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-card" style="--slide-bg: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                                <div class="slide-badge">🌟 编辑精选</div>
+                                <h4>人文艺术：古典与现代的对话</h4>
+                                <p>从敦煌壁画到当代数字艺术，探索文化传承与创新的无限可能</p>
+                                <div class="slide-meta"><span>📺 8.5万次观看</span><span>⭐ 9.1分</span></div>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-card" style="--slide-bg: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+                                <div class="slide-badge">💡 知识科普</div>
+                                <h4>自然科学：宇宙的奥秘之旅</h4>
+                                <p>从量子物理到浩瀚星空，一场跨越尺度的科学探索之旅</p>
+                                <div class="slide-meta"><span>📺 15.2万次观看</span><span>⭐ 9.6分</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+
+            <!-- 本周热门 + 我的博物馆 -->
+            <div class="museum-grid">
+                <!-- 本周热门排行 -->
+                <div class="museum-hot">
+                    <h3 class="subsection-title">🏆 本周热门视频</h3>
+                    <div class="tab-nav" id="hotTabs">
+                        <button class="tab-btn active" data-tab="all">全部</button>
+                        <button class="tab-btn" data-tab="tech">科技</button>
+                        <button class="tab-btn" data-tab="culture">人文</button>
+                        <button class="tab-btn" data-tab="nature">自然</button>
+                    </div>
+                    <div class="hot-list" id="hotList">
+                        <div class="hot-item" data-cat="tech">
+                            <span class="hot-rank top">1</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%234A90E2' width='60' height='60'/%3E%3Ctext x='30' y='38' text-anchor='middle' fill='white' font-size='24'%3E🤖%3C/text%3E%3C/svg%3E" alt="" class="hot-thumb">
+                            <div class="hot-info">
+                                <strong>GPT-5 发布：通用人工智能还有多远</strong>
+                                <p>科技观察室 · 18.2万次</p>
+                            </div>
+                        </div>
+                        <div class="hot-item" data-cat="culture">
+                            <span class="hot-rank top">2</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%23F5A623' width='60' height='60'/%3E%3Ctext x='30' y='38' text-anchor='middle' fill='white' font-size='24'%3E🏛️%3C/text%3E%3C/svg%3E" alt="" class="hot-thumb">
+                            <div class="hot-info">
+                                <strong>故宫600年：那些不为人知的秘密</strong>
+                                <p>文化寻迹 · 12.6万次</p>
+                            </div>
+                        </div>
+                        <div class="hot-item" data-cat="nature">
+                            <span class="hot-rank top">3</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%237ED321' width='60' height='60'/%3E%3Ctext x='30' y='38' text-anchor='middle' fill='white' font-size='24'%3E🌍%3C/text%3E%3C/svg%3E" alt="" class="hot-thumb">
+                            <div class="hot-info">
+                                <strong>深海探索：马里亚纳海沟的新发现</strong>
+                                <p>自然解码 · 9.8万次</p>
+                            </div>
+                        </div>
+                        <div class="hot-item" data-cat="tech">
+                            <span class="hot-rank">4</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%239B59B6' width='60' height='60'/%3E%3Ctext x='30' y='38' text-anchor='middle' fill='white' font-size='24'%3E🚀%3C/text%3E%3C/svg%3E" alt="" class="hot-thumb">
+                            <div class="hot-info">
+                                <strong>SpaceX 星舰第四次试飞全程解析</strong>
+                                <p>航天爱好者 · 8.9万次</p>
+                            </div>
+                        </div>
+                        <div class="hot-item" data-cat="culture">
+                            <span class="hot-rank">5</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect fill='%23E74C3C' width='60' height='60'/%3E%3Ctext x='30' y='38' text-anchor='middle' fill='white' font-size='24'%3E📚%3C/text%3E%3C/svg%3E" alt="" class="hot-thumb">
+                            <div class="hot-info">
+                                <strong>2024年度好书：编辑团队精选推荐</strong>
+                                <p>读书时间 · 7.3万次</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的博物馆 5模块 -->
+                <div class="museum-mine">
+                    <h3 class="subsection-title">📂 我的博物馆</h3>
+                    <div class="mine-tabs" id="mineTabs">
+                        <button class="mine-tab active" data-mine="likes">❤️ 喜欢</button>
+                        <button class="mine-tab" data-mine="assets">💎 资产</button>
+                        <button class="mine-tab" data-mine="social">💬 动态</button>
+                        <button class="mine-tab" data-mine="medals">🏅 勋章</button>
+                        <button class="mine-tab" data-mine="illustrated">📖 图鉴</button>
+                    </div>
+                    <div class="mine-panels" id="minePanels">
+                        <!-- 喜欢 -->
+                        <div class="mine-panel active" data-mine="likes">
+                            <div class="like-grid">
+                                <div class="like-item"><div class="like-thumb">🎬</div><p>量子计算的突破...</p></div>
+                                <div class="like-item"><div class="like-thumb">🎨</div><p>印象派的光影...</p></div>
+                                <div class="like-item"><div class="like-thumb">🔬</div><p>基因编辑新纪元</p></div>
+                                <div class="like-item"><div class="like-thumb">🌿</div><p>热带雨林生态</p></div>
+                            </div>
+                        </div>
+                        <!-- 资产 -->
+                        <div class="mine-panel" data-mine="assets">
+                            <div class="asset-cards">
+                                <div class="asset-card">
+                                    <span class="asset-num">128</span><span>条收藏内容</span>
+                                </div>
+                                <div class="asset-card">
+                                    <span class="asset-num">36</span><span>小时学习时长</span>
+                                </div>
+                                <div class="asset-card">
+                                    <span class="asset-num">12</span><span>个知识标签</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 动态 -->
+                        <div class="mine-panel" data-mine="social">
+                            <div class="social-feed">
+                                <div class="feed-item">🔔 <strong>小明</strong> 参观了你的博物馆</div>
+                                <div class="feed-item">❤️ <strong>小红</strong> 赞了你收藏的视频</div>
+                                <div class="feed-item">💬 <strong>小李</strong> 评论了你的破茧成果</div>
+                                <div class="feed-item">🤝 <strong>小张</strong> 成为了你的破茧好友</div>
+                            </div>
+                        </div>
+                        <!-- 勋章 -->
+                        <div class="mine-panel" data-mine="medals">
+                            <div class="medal-grid">
+                                <div class="medal-item"><span class="medal-icon">🥇</span><span>破茧先锋</span></div>
+                                <div class="medal-item"><span class="medal-icon">📚</span><span>博学之星</span></div>
+                                <div class="medal-item"><span class="medal-icon">🔥</span><span>连续7天</span></div>
+                                <div class="medal-item locked"><span class="medal-icon">🔒</span><span>收藏达人</span></div>
+                                <div class="medal-item locked"><span class="medal-icon">🔒</span><span>评论高手</span></div>
+                                <div class="medal-item locked"><span class="medal-icon">🔒</span><span>破茧大师</span></div>
+                            </div>
+                        </div>
+                        <!-- 图鉴 -->
+                        <div class="mine-panel" data-mine="illustrated">
+                            <div class="illus-grid">
+                                <div class="illus-item"><div class="illus-icon">🦋</div><p>蓝闪蝶</p><span>已收集</span></div>
+                                <div class="illus-item"><div class="illus-icon">🌸</div><p>樱花精灵</p><span>已收集</span></div>
+                                <div class="illus-item locked"><div class="illus-icon">❓</div><p>???</p><span>未解锁</span></div>
+                                <div class="illus-item locked"><div class="illus-icon">❓</div><p>???</p><span>未解锁</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 我的界面 - 个人中心 ==================== -->
+    <section class="profile" id="profile">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">👤 个人中心</span>
+                <h2>你的成长轨迹</h2>
+                <p>每一次破茧都值得被记录，每一份成就都值得被看见</p>
+            </div>
+
+            <div class="profile-layout">
+                <!-- 用户数据卡片 -->
+                <div class="profile-stats">
+                    <div class="profile-card stat-main">
+                        <div class="avatar-circle">
+                            <span>🦋</span>
+                        </div>
+                        <h3>破茧旅人</h3>
+                        <p class="profile-id">ID: Prism_2024</p>
+                    </div>
+                    <div class="profile-card stat-detail">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="detail-num" data-count="23">0</span>
+                                <span class="detail-label">连续破茧 / 天</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-num" data-count="156">0</span>
+                                <span class="detail-label">累计破茧 / 天</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-num" data-count="8">0</span>
+                                <span class="detail-label">破茧值排名</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成就勋章馆 -->
+                <div class="profile-medals">
+                    <h3>🏅 成就勋章馆</h3>
+                    <div class="medal-showcase">
+                        <div class="medal-badge gold">
+                            <div class="badge-icon">🥇</div>
+                            <span>破茧先锋</span>
+                            <small>累计破茧100天</small>
+                        </div>
+                        <div class="medal-badge silver">
+                            <div class="badge-icon">🥈</div>
+                            <span>博学之星</span>
+                            <small>阅读50篇深度内容</small>
+                        </div>
+                        <div class="medal-badge bronze">
+                            <div class="badge-icon">🥉</div>
+                            <span>社交达人</span>
+                            <small>获得100次互动</small>
+                        </div>
+                        <div class="medal-badge basic">
+                            <div class="badge-icon">⭐</div>
+                            <span>初露锋芒</span>
+                            <small>完成新手任务</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 功能入口 -->
+                <div class="profile-actions">
+                    <div class="action-card">
+                        <span class="action-icon">🏆</span>
+                        <span class="action-label">好友破茧榜</span>
+                        <span class="action-arrow">→</span>
+                    </div>
+                    <div class="action-card">
+                        <span class="action-icon">❤️</span>
+                        <span class="action-label">我的收藏</span>
+                        <span class="action-arrow">→</span>
+                    </div>
+                    <div class="action-card">
+                        <span class="action-icon">💬</span>
+                        <span class="action-label">意见反馈</span>
+                        <span class="action-arrow">→</span>
+                    </div>
+                    <div class="action-card">
+                        <span class="action-icon">⚙️</span>
+                        <span class="action-label">设置中心</span>
+                        <span class="action-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 项目亮点与价值 ==================== -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">✨ 核心优势</span>
+                <h2>为什么选择棱镜拾光？</h2>
+                <p>不仅仅是信息浏览工具，更是陪伴你成长的数字伙伴</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🔍</span>
+                    </div>
+                    <h3>跨领域内容推荐</h3>
+                    <p>基于多维度兴趣标签的智能推荐算法，打破信息茧房，降低高质量内容的搜索门槛。让每一次浏览都视野开阔，收获满满。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🤝</span>
+                    </div>
+                    <h3>社交互动激励</h3>
+                    <p>好友破茧榜、博物馆互访、评论互动三大社交模块，将学习成长转化为良性竞争与合作，有效提升用户留存与活跃度。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🧠</span>
+                    </div>
+                    <h3>多维度热点呈现</h3>
+                    <p>打破单一信息源局限，从科技、人文、自然等多角度呈现热点事件，培养用户独立思考与批判性思维能力。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <span class="feature-icon">🛡️</span>
+                    </div>
+                    <h3>合规正向成长</h3>
+                    <p>严格的内容审核机制与未成年人保护模式，确保所有内容健康向上。守护青少年在数字世界中的健康成长。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. 关于我们与商业价值 ==================== -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">ℹ️ 了解我们</span>
+                <h2>关于棱镜拾光</h2>
+                <p>一支致力于让信息消费更有价值的年轻团队</p>
+            </div>
+
+            <!-- 团队介绍 -->
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💼</div>
+                    <h4>产品策划</h4>
+                    <p>深入洞察Z世代信息消费习惯，以宠物养成为情感锚点，构建独特的产品价值主张。</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">🎨</div>
+                    <h4>设计团队</h4>
+                    <p>清新活力的视觉风格，流畅自然的交互体验，让每一个像素都服务于用户的情感连接。</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h4>开发团队</h4>
+                    <p>高性能推荐引擎、流畅的动画渲染、稳定的后端架构，为产品体验提供坚实的技术底座。</p>
+                </div>
+            </div>
+
+            <!-- 商业价值 -->
+            <div class="biz-section">
+                <h3>💰 商业价值</h3>
+                <div class="biz-grid">
+                    <div class="biz-card">
+                        <span class="biz-icon">🪙</span>
+                        <h4>虚拟货币交易</h4>
+                        <p>能量币充值体系，用于解锁特殊道具、加速宠物成长，构建健康的虚拟经济循环。</p>
+                    </div>
+                    <div class="biz-card">
+                        <span class="biz-icon">🎨</span>
+                        <h4>皮肤饰品售卖</h4>
+                        <p>限定宠物皮肤、场景饰品、个性化主题包，满足用户的差异化装扮需求与收集欲望。</p>
+                    </div>
+                    <div class="biz-card">
+                        <span class="biz-icon">🤝</span>
+                        <h4>品牌联动合作</h4>
+                        <p>与教育机构、文化IP、公益组织深度合作，打造主题博物馆，实现商业与社会价值的共赢。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 合规说明 -->
+            <div class="compliance">
+                <h3>🛡️ 合规与安全承诺</h3>
+                <div class="compliance-list">
+                    <div class="compliance-item">
+                        <span>🔒</span>
+                        <div><strong>用户隐私保护</strong><p>数据加密存储，绝不泄露用户个人信息</p></div>
+                    </div>
+                    <div class="compliance-item">
+                        <span>👶</span>
+                        <div><strong>未成年人模式</strong><p>自动开启防沉迷，家长监管更安心</p></div>
+                    </div>
+                    <div class="compliance-item">
+                        <span>✅</span>
+                        <div><strong>内容合规审核</strong><p>AI+人工双重审核，守护清朗网络空间</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 底部 ==================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span>🦋</span>
+                    <strong>棱镜拾光</strong>
+                </div>
+                <p>在碎片化信息里，拾光成长</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>产品</h4>
+                    <a href="#features">功能介绍</a>
+                    <a href="#pet">宠物系统</a>
+                    <a href="#museum">博物馆</a>
+                </div>
+                <div class="footer-col">
+                    <h4>支持</h4>
+                    <a href="#about">关于我们</a>
+                    <a href="#">帮助中心</a>
+                    <a href="#">意见反馈</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系</h4>
+                    <a href="mailto:hello@prismlight.app">hello@prismlight.app</a>
+                    <a href="#">官方微博</a>
+                    <a href="#">微信公众号</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 棱镜拾光 PrismLight. All rights reserved.</p>
+                <p>京ICP备2024XXXXXXXX号 | 京公网安备 XXXXXXXXXXXX号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
